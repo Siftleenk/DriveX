@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;1,800&display=swap');
+body{margin:0;overflow:hidden;background:#111c4a;color:#fff;font:400 18px Saira,system-ui,sans-serif;text-shadow:0 2px 12px #0009}
+.view{position:fixed;inset:0;touch-action:none;user-select:none}
+section{position:fixed;inset:auto 0 8vh;text-align:center;padding:0 20px}
+h1{font-size:clamp(52px,11vw,130px);font-style:italic;margin:0;line-height:1}
+p{font-size:24px}
+button{font:inherit;font-weight:800;border:0;border-radius:4px;padding:14px 28px;background:#ff2d45;color:#fff;cursor:pointer}
+video{position:fixed;right:12px;top:12px;width:min(180px,26vw);transform:scaleX(-1);border:3px solid #fff5;border-radius:8px}
+video.seen{border-color:#4dffa0}video.off{opacity:0;pointer-events:none;width:1px}
+header{position:fixed;left:20px;top:16px;display:flex;gap:28px;font-size:26px;pointer-events:none}
+footer{position:fixed;right:24px;bottom:calc(16px + env(safe-area-inset-bottom));pointer-events:none}
+footer b{font-size:72px;font-style:italic}
+em{position:fixed;top:30%;width:100%;text-align:center;font-size:32px;color:#ffd35c;pointer-events:none}
+.toggle{position:fixed;left:12px;bottom:12px;background:#0007;padding:8px 14px;font-size:14px}
+.over{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#20040cb0}
+h2{font-size:clamp(28px,5vw,52px);font-style:italic;margin:0 0 10px}
+.panel{inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:20px;background:#0b1030a8}
+input{font:inherit;padding:13px;margin:6px;border-radius:4px;border:2px solid #fff6;background:#0008;color:#fff}
+button.link{background:none;text-decoration:underline;font-weight:400}
+.cards{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+button.card{width:min(320px,86vw);display:flex;flex-direction:column;gap:8px;text-align:left;padding:18px;background:#111a40;border-bottom:5px solid #5ad1ff;font-weight:400;transition:transform .2s}
+button.card.coin{border-color:#ffc62e}button.card:hover{transform:translateY(-6px)}
+.card b{font-size:32px;font-style:italic}.card span{font-size:15px}
+.card i{height:90px;background:linear-gradient(100deg,transparent 46%,#fff 47% 53%,transparent 54%) 0 0/100% 30px,#252838;transform:perspective(120px) rotateX(28deg);animation:road .6s linear infinite}
+.coin i{background-image:radial-gradient(circle,#ffc62e 11px,transparent 12px);background-size:100% 30px}
+@keyframes road{to{background-position:0 30px}}
+header{flex-wrap:wrap;max-width:65vw}
+.pop{position:relative;color:#ffd35c;animation:pop .3s}u{position:absolute;right:-8px;top:-4px;text-decoration:none;animation:rise .7s forwards}
+@keyframes pop{50%{transform:scale(1.25)}}@keyframes rise{to{opacity:0;transform:translateY(-22px)}}
+.tip{position:fixed;top:19%;left:50%;translate:-50%;width:max-content;max-width:80vw;text-align:center;background:#0b1030cc;padding:10px 20px;border-radius:30px;pointer-events:none;animation:fade 3s forwards}
+@keyframes fade{0%,100%{opacity:0}12%,85%{opacity:1}}
+nav{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}nav button{background:#0007;padding:8px 14px;font-size:14px}
+@media(prefers-reduced-motion:reduce){.card i,.pop{animation:none}}
+.logo{font:italic 800 clamp(56px,13vw,140px)/1 Saira,sans-serif}.logo.small{font-size:44px}.logo span,.brand span{color:#ff2d45}
+.tag{font-size:14px;letter-spacing:3px;margin:6px}
+.brand{position:fixed;left:50%;bottom:14px;translate:-50%;font:italic 800 20px Saira,sans-serif;pointer-events:none}
+.mute{position:fixed;left:12px;top:64px;z-index:3;background:#0007;padding:6px 12px;font-size:13px}
+.panel,.over{animation:in .4s}@keyframes in{from{opacity:0}}
+button.card.on{transform:translateY(-8px) scale(1.04);outline:3px solid #fff;box-shadow:0 12px 40px #000a}
+.bar{width:200px;height:4px;background:#ff2d45;animation:fill 1.2s linear}@keyframes fill{from{width:0}}
+footer{width:150px;height:150px;border-radius:50%;border:5px solid #ff2d45;border-bottom-color:#fff3;background:#0008;display:flex;flex-direction:column;align-items:center;justify-content:center}
+footer b{line-height:1;font-size:54px}
+.record{color:#ffd35c;font-size:32px;animation:pop .6s 4}
+@media(prefers-reduced-motion:reduce){.record,.panel,.over{animation:none}}
+@media(max-height:500px){.card i{display:none}.logo.small{font-size:28px}h2{font-size:22px}footer{width:100px;height:100px}footer b{font-size:32px}}
+.cards{margin-top:16px;flex-shrink:0}
